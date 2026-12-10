@@ -38,6 +38,8 @@ export default function Jogo() {
 
   const [casas, setCasas] = useState<(string | null)[]>(Array(9).fill(null));
   const [xProximo, setXProximo] = useState(true);
+  const [vitoriasX, setVitoriasX] = useState(0);
+  const [vitoriasO, setVitoriasO] = useState(0);
 
   const vencedor = calcularVencedor(casas);
   const empate = !vencedor && casas.every((casa) => casa !== null);
@@ -56,6 +58,13 @@ export default function Jogo() {
     novasCasas[indice] = xProximo ? "X" : "O";
     setCasas(novasCasas);
     setXProximo(!xProximo);
+
+    const novoVencedor = calcularVencedor(novasCasas);
+    if (novoVencedor === "X") {
+      setVitoriasX((anterior) => anterior + 1);
+    } else if (novoVencedor === "O") {
+      setVitoriasO((anterior) => anterior + 1);
+    }
   }
 
   function novaPartida() {
@@ -67,6 +76,8 @@ export default function Jogo() {
     setJogoIniciado(false);
     setCasas(Array(9).fill(null));
     setXProximo(true);
+    setVitoriasX(0);
+    setVitoriasO(0);
   }
 
   const jogadorAtual = xProximo ? nomeX || "Jogador X" : nomeO || "Jogador O";
@@ -125,10 +136,10 @@ export default function Jogo() {
 
       <View style={styles.placar}>
         <Text style={styles.jogador}>
-          X: <Text style={styles.nomeJogador}>{nomeX}</Text>
+          X: <Text style={styles.nomeJogador}>{nomeX}</Text> ({vitoriasX})
         </Text>
         <Text style={styles.jogador}>
-          O: <Text style={styles.nomeJogador}>{nomeO}</Text>
+          O: <Text style={styles.nomeJogador}>{nomeO}</Text> ({vitoriasO})
         </Text>
       </View>
 
